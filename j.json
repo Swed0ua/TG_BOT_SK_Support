@@ -1,0 +1,412 @@
+{
+    "collection": {
+        "info": {
+            "_postman_id": "ebba76cf-e7f8-4101-b0a1-41bc970a2d88",
+            "name": "custom channel",
+            "description": "This collection describes custom channel - visit documentation for more details [https://www.notion.so/kwizbot/Application-integration-via-Custom-channel-9626899a3da4461e94a733f3e5bc07bb](https://www.notion.so/kwizbot/Application-integration-via-Custom-channel-9626899a3da4461e94a733f3e5bc07bb)",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "updatedAt": "2024-05-28T10:06:20.000Z",
+            "createdAt": "2024-05-28T10:05:49.000Z",
+            "lastUpdatedBy": "1602181",
+            "uid": "1602181-ebba76cf-e7f8-4101-b0a1-41bc970a2d88"
+        },
+        "item": [
+            {
+                "name": "Basic operations",
+                "item": [
+                    {
+                        "name": "start dialog with /start",
+                        "id": "3cd9c7c0-0581-4fd3-8715-f36121a48eaa",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": 428969441,\n    \"message\": {\n        \"from\": {\n            \"id\": 1214140012232332,\n            \"first_name\": \"wefwefwef\",\n            \"last_name\": \"U\",\n            \"username\": \"yornik\",\n            \"language_code\": \"rr\",\n            \"is_bot\": false,\n            \"channel\": \"telegram\",\n            \"phone\": \"380566346537\"\n        },\n        \"chat\": {\n            \"id\": 1214140232301\n        },\n        \"date\": 1620347141,\n        \"text\": \"/start\",\n        \"type\": \"text\"\n    }\n}",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "This endpoint allows you to send a POST request to start a new dialog via custom channel for a specific bot. The request should include the update ID and message details in the request body.\n\n### Request Body\n\n- `update_id` (number): The ID of the update.\n    \n- `message` (object): The message object containing details about the sender, chat, date, and text.\n    \n\n### Send text message\n\nThis endpoint allows you to send a message with custom channel\n\n#### Request Body\n\n- `update_id` (string, required): The update ID for the message.\n    \n- `message` (object, required): The message object containing details about the sender, chat, date, and text.\n    \n    - `from` (object, required): Details about the sender.\n        \n        - `id` (string, required): The sender's ID.\n            \n        - `first_name` (string, required): The sender's first name.\n            \n        - `last_name` (string, required): The sender's last name.\n            \n        - `username` (string, required): The sender's username.\n            \n        - `language_code` (string, required): The sender's language code.\n            \n        - `is_bot` (boolean, required): Indicates if the sender is a bot.\n            \n        - `phone` (string, required): The sender's phone number.\n            \n        - `channel` (string, required): The sender's channel.\n            \n        - `dialog_name` (string, required): The sender's dialog name.\n            \n    - `chat` (object, required): Details about the chat.\n        \n        - `id` (string, required): The chat ID.\n            \n    - `date` (integer, required): The date of the message.\n        \n    - `text` (string, required): The text of the message.\n        \n    - `type` (string, required): The type of the message\n        \n\n#### Example Request Body\n\n``` json\n{\n  \"update_id\": 0,\n  \"message\": {\n    \"from\": {\n      \"id\": 0,\n      \"first_name\": \"\",\n      \"last_name\": \"\",\n      \"username\": \"\",\n      \"language_code\": \"\",\n      \"is_bot\": true,\n      \"channel\": \"\",\n      \"phone\": \"\"\n    },\n    \"chat\": {\n      \"id\": 0\n    },\n    \"date\": 0,\n    \"text\": \"\",\n    \"type\": \"\"\n  }\n}\n\n ```\n\n### Response\n\nThe response will contain the details of the custom channel hook created for the specified bot."
+                        },
+                        "response": [],
+                        "uid": "1602181-3cd9c7c0-0581-4fd3-8715-f36121a48eaa"
+                    },
+                    {
+                        "name": "send text",
+                        "id": "05fa9060-d2ed-495f-9c75-0f8b60d411bd",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"text\": \"Hello, hello\",\n        \"type\": \"text\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send text message\n\n- **text** (string, required): The text of the message.\n- **type** (string, required): The type of the message should be **text**"
+                        },
+                        "response": [],
+                        "uid": "1602181-05fa9060-d2ed-495f-9c75-0f8b60d411bd"
+                    },
+                    {
+                        "name": "send text + image",
+                        "id": "08e27a45-4fa0-4966-9cfc-c0643ae63ea8",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"url\": \"https://www.imgonline.com.ua/examples/random-pixels-big.png\",\n        \"text\": \"111\",\n        \"type\": \"text_image\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send text + image in 1 message\n\n- **url** (string, required): The image URL related to the message.\n- **text** (string, required): The text of the message.\n- **type** (string, required): The type of the message should be **text_image**"
+                        },
+                        "response": [],
+                        "uid": "1602181-08e27a45-4fa0-4966-9cfc-c0643ae63ea8"
+                    },
+                    {
+                        "name": "send image",
+                        "id": "93f5b346-dd7b-40f8-a36e-4acbf981d7f0",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"url\": \"https://www.imgonline.com.ua/examples/random-pixels-big.png\",\n        \"type\": \"image\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send image message\n\n- **url** (string, required): The image URL related to the message.\n    \n- **type** (string, required): The type of the message should be **image**"
+                        },
+                        "response": [],
+                        "uid": "1602181-93f5b346-dd7b-40f8-a36e-4acbf981d7f0"
+                    },
+                    {
+                        "name": "send audio",
+                        "id": "e327e42b-7b20-43ca-a638-682ba90ddad4",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"url\": \"https://api.telegram.org/file/bot1351078415:AAGiCtCZyVE-2RmW42aBPdfwB5E5Pmwcfcw/voice/file_78.oga\",\n        \"type\": \"audio\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send auidio message\n\n- **url** (string, required): The audio URL related to the message.\n    \n- **type** (string, required): The type of the message should be **audio**"
+                        },
+                        "response": [],
+                        "uid": "1602181-e327e42b-7b20-43ca-a638-682ba90ddad4"
+                    },
+                    {
+                        "name": "send video",
+                        "id": "03b90caf-eb9d-4968-8e30-3d758bb0f968",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"url\": \"https://file-examples.com/storage/fe83e1f11c664c2259506f1/2017/04/file_example_MP4_480_1_5MG.mp4\",\n        \"type\": \"video\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send video message\n\n- **url** (string, required): The video URL related to the message\n    \n- **type** (string, required): The type of the message should be **video**"
+                        },
+                        "response": [],
+                        "uid": "1602181-03b90caf-eb9d-4968-8e30-3d758bb0f968"
+                    },
+                    {
+                        "name": "send file",
+                        "id": "461fc826-b9b8-4b1b-94ea-49baf5f8cc16",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"url\": \"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4\",\n        \"type\": \"file\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send file message\n\n- **url** (string, required): The file URL related to the message\n    \n- **type** (string, required): The type of the message should be file"
+                        },
+                        "response": [],
+                        "uid": "1602181-461fc826-b9b8-4b1b-94ea-49baf5f8cc16"
+                    },
+                    {
+                        "name": "send pushed button",
+                        "id": "2f3f3c80-aa53-460c-9fc9-e936720ba884",
+                        "protocolProfileBehavior": {
+                            "disableBodyPruning": true
+                        },
+                        "request": {
+                            "auth": {
+                                "type": "noauth"
+                            },
+                            "method": "POST",
+                            "header": [
+                                {
+                                    "key": "x-auth-token",
+                                    "value": "{{kwizbot_token}}",
+                                    "type": "text"
+                                }
+                            ],
+                            "body": {
+                                "mode": "raw",
+                                "raw": "{\n    \"update_id\": \"662a75bc513aa06cc1ba9153\",\n    \"message\": {\n        \"from\": {\n            \"id\": \"testTest123456789==\",\n            \"first_name\": \"\",\n            \"last_name\": \"\",\n            \"username\": \"Тест\",\n            \"language_code\": \"uk\",\n            \"is_bot\": false,\n            \"phone\": \"888888888888\",\n            \"channel\": \"viber\",\n            \"dialog_name\": \"Тест_Andrey\"\n        },\n        \"chat\": {\n            \"id\": \"testTest123456789==_viber\"\n        },\n        \"date\": 1714058684,\n        \"text\": \"button\",\n        \"type\": \"text\"\n    }\n}\n",
+                                "options": {
+                                    "raw": {
+                                        "language": "json"
+                                    }
+                                }
+                            },
+                            "url": {
+                                "raw": "{{host}}/messengers_host/{{bot_id}}/custom_channel/hooks",
+                                "host": [
+                                    "{{host}}"
+                                ],
+                                "path": [
+                                    "messengers_host",
+                                    "{{bot_id}}",
+                                    "custom_channel",
+                                    "hooks"
+                                ]
+                            },
+                            "description": "### Send pushed button\n\nTo send the event that some button was pushed in scenario just send it as regular text message\n\n- **text** (string, required): The name of the button\n    \n- **type** (string, required): The type of the message should be **text**"
+                        },
+                        "response": [],
+                        "uid": "1602181-2f3f3c80-aa53-460c-9fc9-e936720ba884"
+                    }
+                ],
+                "id": "d762343d-0661-4145-99ae-824384707a50",
+                "uid": "1602181-d762343d-0661-4145-99ae-824384707a50"
+            }
+        ],
+        "event": [
+            {
+                "listen": "prerequest",
+                "script": {
+                    "id": "4f5910ed-c88a-481c-86c2-3545fde9c8fa",
+                    "type": "text/javascript",
+                    "packages": {},
+                    "exec": [
+                        ""
+                    ]
+                }
+            },
+            {
+                "listen": "test",
+                "script": {
+                    "id": "b9ba5707-cdf0-47b3-ac2f-de0653af1cf5",
+                    "type": "text/javascript",
+                    "packages": {},
+                    "exec": [
+                        ""
+                    ]
+                }
+            }
+        ],
+        "variable": [
+            {
+                "key": "host",
+                "value": "",
+                "type": "string"
+            },
+            {
+                "key": "bot_id",
+                "value": "1",
+                "type": "string"
+            },
+            {
+                "key": "kwizbot_token",
+                "value": ""
+            }
+        ]
+    }
+}
